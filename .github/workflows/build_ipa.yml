@@ -6,6 +6,12 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v4
+
+      - name: Install XcodeGen & Generate Project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+
       - name: Build Unsigned Archive
         run: |
           xcodebuild -project KirKingDom.xcodeproj \
@@ -14,11 +20,13 @@ jobs:
             -sdk iphoneos \
             -archivePath build/KirKingDom.xcarchive \
             archive CODE_SIGNING_ALLOWED=NO
+
       - name: Package IPA
         run: |
           mkdir -p build/Payload
           cp -r build/KirKingDom.xcarchive/Products/Applications/KirKingDom.app build/Payload/
           cd build && zip -r KirKingDom.ipa Payload
+
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
