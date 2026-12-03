@@ -1,0 +1,42 @@
+name: KirKingDom
+options:
+  bundleIdPrefix: com.kirkingdom
+  deploymentTarget:
+    iOS: "15.0"
+
+targets:
+  KirKingDom:
+    type: application
+    platform: iOS
+    sources:
+      - path: App
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kirkingdom.app
+        INFOPLIST_FILE: App/Info.plist
+        TARGETED_DEVICE_FAMILY: "1" # Chỉ chạy trên iPhone
+    entitlements:
+      path: App/KirKingDom.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.kirkingdom.shared
+    dependencies:
+      - target: BroadcastExtension
+      - sdk: ReplayKit.framework
+
+  BroadcastExtension:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: BroadcastExtension
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.kirkingdom.app.BroadcastExtension
+        INFOPLIST_FILE: BroadcastExtension/Info.plist
+    entitlements:
+      path: BroadcastExtension/BroadcastExtension.entitlements
+      properties:
+        com.apple.security.application-groups:
+          - group.com.kirkingdom.shared
+    dependencies:
+      - sdk: ReplayKit.framework
